@@ -1,40 +1,32 @@
 "use client";
 
 import { useKnowledgeStore } from "@/stores/knowledge-store";
-import { IconArrowLeftRight, IconX, IconFileText } from "@tabler/icons-react";
-import { Button } from "@workbench/ui/button";
-
-interface BacklinksProps {
-  onClose: () => void;
-}
+import { IconArrowLeftRight, IconFileText } from "@tabler/icons-react";
 
 interface BacklinkItem {
   path: string;
   title: string;
 }
 
-export function Backlinks({ onClose }: BacklinksProps) {
+/**
+ * Knowledge backlinks panel — shows files linking to the current file.
+ *
+ * Extracted from Backlinks into a dockview-compatible wrapper.
+ * Backlinks data is not yet implemented; shows a placeholder.
+ */
+export function KbBacklinksPanel() {
   const selectFile = useKnowledgeStore((s) => s.selectFile);
 
-  // Backlinks are not yet implemented in the store; show placeholder
   const backlinks: BacklinkItem[] = [];
 
   return (
-    <div className="flex flex-col h-full min-h-0 border-l border-border bg-background">
+    <div className="flex flex-col h-full min-h-0 bg-background">
       {/* Header */}
       <div className="flex items-center justify-between h-8 px-2 border-b border-border shrink-0">
         <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
           <IconArrowLeftRight className="h-3 w-3" />
           Backlinks
         </span>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="h-5 w-5"
-          onClick={onClose}
-        >
-          <IconX className="h-3 w-3" />
-        </Button>
       </div>
 
       {/* Links list */}

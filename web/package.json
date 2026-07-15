@@ -13,6 +13,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@tabler/icons-react": "^3.44.0",
     "@workbench/ui": "workspace:*",
     "@xyflow/react": "^12.5.0",
     "dockview-react": "^2.1.0",

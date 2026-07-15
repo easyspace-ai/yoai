@@ -1,30 +1,22 @@
 "use client";
 
-import { IconNetwork, IconX } from "@tabler/icons-react";
-import { Button } from "@workbench/ui/button";
+import { IconNetwork } from "@tabler/icons-react";
 
-interface GraphViewProps {
-  onClose: () => void;
-}
-
-export function GraphView({ onClose }: GraphViewProps) {
-
+/**
+ * Knowledge graph panel — placeholder for graph visualization.
+ *
+ * Extracted from GraphView into a dockview-compatible wrapper.
+ * The panel close button is provided by the dockview tab itself.
+ */
+export function KbGraphPanel() {
   return (
-    <div className="flex flex-col h-full min-h-0 border-l border-border bg-background">
+    <div className="flex flex-col h-full min-h-0 bg-background">
       {/* Header */}
       <div className="flex items-center justify-between h-8 px-2 border-b border-border shrink-0">
         <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
           <IconNetwork className="h-3 w-3" />
           Graph
         </span>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="h-5 w-5"
-          onClick={onClose}
-        >
-          <IconX className="h-3 w-3" />
-        </Button>
       </div>
 
       {/* Graph area */}

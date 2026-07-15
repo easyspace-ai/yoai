@@ -2,4 +2,32 @@ packages:
   - "web"
   - "packages/*"
 allowBuilds:
+  '@google/genai': set this to true or false
   esbuild: false
+  protobufjs: set this to true or false
+minimumReleaseAgeExclude:
+  - '@aws-sdk/core@3.975.2'
+  - '@aws-sdk/credential-provider-env@3.972.58'
+  - '@aws-sdk/credential-provider-http@3.972.60'
+  - '@aws-sdk/credential-provider-ini@3.973.2'
+  - '@aws-sdk/credential-provider-login@3.972.64'
+  - '@aws-sdk/credential-provider-node@3.972.68'
+  - '@aws-sdk/credential-provider-process@3.972.58'
+  - '@aws-sdk/credential-provider-sso@3.973.2'
+  - '@aws-sdk/credential-provider-web-identity@3.972.64'
+  - '@aws-sdk/eventstream-handler-node@3.972.27'
+  - '@aws-sdk/middleware-eventstream@3.972.23'
+  - '@aws-sdk/middleware-websocket@3.972.40'
+  - '@aws-sdk/nested-clients@3.997.32'
+  - '@aws-sdk/signature-v4-multi-region@3.996.40'
+  - '@aws-sdk/token-providers@3.1087.0'
+  - '@aws-sdk/types@3.974.1'
+  - '@aws-sdk/xml-builder@3.972.35'
+  - '@earendil-works/pi-tui@0.80.7'
+  - '@smithy/core@3.29.4'
+  - '@smithy/credential-provider-imds@4.4.9'
+  - '@smithy/fetch-http-handler@5.6.6'
+  - '@smithy/node-http-handler@4.9.6'
+  - '@smithy/signature-v4@5.6.5'
+  - electron-to-chromium@1.5.391
+  - ws@8.21.1
