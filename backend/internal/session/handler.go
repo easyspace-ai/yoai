@@ -616,7 +616,7 @@ func (h *Handler) runAgent(sessionID, systemPrompt, message string, cfg AgentRun
 			var toolExec struct {
 				RequestID string                 `json:"requestId"`
 				ToolName  string                 `json:"toolName"`
-				Input     map[string]interface{} `json:"input"`
+				Input     map[string]interface{} `json:"args"`
 			}
 			if err := json.Unmarshal(data, &toolExec); err == nil {
 				// Try to execute the tool locally

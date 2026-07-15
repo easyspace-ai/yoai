@@ -10,6 +10,13 @@ workbench/
 ├── web/                  # Vite/React SPA frontend
 ├── packages/
 │   ├── ui/               # @workbench/ui shared component library
+│   │   ├── src/
+│   │   │   ├── components/chat/  # AI chat components (TurnCard, ResponseCard,
+│   │   │   │                     #   UserMessageBubble, SystemMessage, etc.)
+│   │   │   ├── markdown/         # Markdown rendering (MarkdownView, CodeBlock)
+│   │   │   ├── lib/              # Utilities (cn, tool-parsers, etc.)
+│   │   │   └── ... shadcn-style primitives
+│   │   └── package.json
 │   ├── pi-agent-server/  # Pi AI agent out-of-process server (JSONL over stdio)
 │   ├── shared/           # @craft-agent/shared (AI agent logic, config, sessions)
 │   ├── core/             # @craft-agent/core (core types, storage)
@@ -32,6 +39,37 @@ All visual design follows `DESIGN.md`. Key rules:
 - **Fonts**: Figtree for UI, Monaspace Neon for code. Loaded via `@workbench/ui/fonts.css`.
 - **Components**: Always import from `@workbench/ui`, never from `@/components/ui/*`.
 - **Layout**: Panel-first. No decorative cards. Dense lists and tables.
+
+## AI Chat Components (1:1 with Craft)
+
+Chat components live in `packages/ui/src/components/chat/` and are the 1:1 port from Craft's `@craft-agent/ui` chat components.
+
+### Available Components
+
+All exported from `@workbench/ui`:
+
+| Component | Description |
+|-----------|-------------|
+| `TurnCard` | AI assistant turn with expand/collapse, activities, response |
+| `ResponseCard` | AI response with buffering, Copy, Plan Accept |
+| `UserMessageBubble` | User message with badges, attachments, queued state |
+| `SystemMessage` | System/info/error/warning styled messages |
+| `TurnCardActionsMenu` | Dropdown: file changes, turn details |
+| `AcceptPlanDropdown` | Accept / Accept & Compact plan dropdown |
+
+### Key Types
+
+- `ActivityItem` - Tool/thinking/intermediate activity with status, timestamps, nesting
+- `ResponseContent` - AI response text with streaming metadata
+- `TodoItem` - TodoWrite task tracking
+
+### Differences from Craft
+
+- Uses `@tabler/icons-react` (not `lucide-react`)
+- No `i18next`; hardcoded Chinese UI text
+- No annotation/Island system (Electron only)
+- No `InlineExecution` (EditPopover only)
+- Uses local `MarkdownView` in `packages/ui/src/markdown/` (not Craft's Markdown)
 
 ## Best Practices
 

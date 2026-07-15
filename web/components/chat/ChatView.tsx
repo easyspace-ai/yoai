@@ -1,15 +1,14 @@
 "use client";
 
 import { useRef, useEffect, useCallback, useState } from "react";
-import { IconRobot, IconMessage, IconPlus, IconArrowDown, IconAlertTriangle, IconInfoCircle } from "@tabler/icons-react";
+import { IconRobot, IconMessage, IconPlus, IconArrowDown } from "@tabler/icons-react";
 import { Button } from "@workbench/ui/button";
 import { Spinner } from "@workbench/ui/spinner";
 import { cn } from "@workbench/ui/utils";
 import type { Turn } from "@/stores/chat-store";
 import type { ChatMessage } from "@/lib/api";
 import type { AgentProfile } from "@/stores/chat-store";
-import { TurnCard } from "./TurnCard";
-import { UserMessageBubble } from "./UserMessageBubble";
+import { TurnCard, UserMessageBubble, SystemMessage } from "@workbench/ui";
 
 export interface ChatViewProps {
   /** All messages for the current session */
@@ -171,36 +170,15 @@ export function ChatView({
           </div>
         )}
 
-        {/* Standalone system messages — aligned with original SystemMessage styles */}
+        {/* Standalone system / error messages */}
         {standaloneMessages.map((msg) => {
-          const isError = msg.role === "error";
+          const msgType = msg.role === "error" ? "error" : msg.role === "warning" ? "warning" : msg.role === "info" ? "info" : "system";
           return (
-            <div key={msg.id} className="flex justify-center px-4 py-2">
-              <div
-                className={cn(
-                  "text-sm px-3 py-2 rounded-md max-w-[80%] text-center",
-                  isError
-                    ? "text-[var(--destructive-text)] shadow-tinted"
-                    : "text-muted-foreground border border-muted bg-muted/30",
-                )}
-                style={
-                  isError
-                    ? {
-                        backgroundColor: "oklch(from var(--destructive) l c h / 0.03)",
-                        "--shadow-color": "var(--destructive-rgb)",
-                      } as React.CSSProperties
-                    : undefined
-                }
-              >
-                {isError && (
-                  <IconAlertTriangle className="h-3 w-3 inline mr-1" />
-                )}
-                {!isError && (
-                  <IconInfoCircle className="h-3 w-3 inline mr-1" />
-                )}
-                {msg.content}
-              </div>
-            </div>
+            <SystemMessage
+              key={msg.id}
+              content={msg.content}
+              type={msgType}
+            />
           );
         })}
 
@@ -222,9 +200,11 @@ export function ChatView({
               <TurnCard
                 turnId={turn.id}
                 activities={turn.activities}
-                responseText={turn.responseText}
-                status={turn.status}
+                response={turn.responseText
+                  ? { text: turn.responseText, isStreaming: isStreamingTurn }
+                  : undefined}
                 isStreaming={isStreamingTurn}
+                isComplete={turn.status === "complete"}
                 usage={turn.usage}
               />
             </div>

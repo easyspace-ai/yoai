@@ -318,6 +318,13 @@ func (p *PiClient) readLoop() {
 				p.onError(fmt.Errorf("pi agent error: %s", errMsg.Message))
 			}
 
+		// Proxy tool execution — forward to onEvent callback for handling
+		// in the session handler (auto-approve or permission request).
+		case "pre_tool_use_request", "tool_execute_request":
+			if p.onEvent != nil {
+				p.onEvent(msg.Type, raw)
+			}
+
 		default:
 			log.Printf("pi-client: unknown message type: %s", msg.Type)
 		}
