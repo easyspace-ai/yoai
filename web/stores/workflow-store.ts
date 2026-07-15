@@ -336,6 +336,7 @@ export const useWorkflowStore = create<WorkflowState>((set, get) => ({
         n.id === id ? { ...n, data: { ...n.data, config } } : n,
       ),
     }));
+    debouncedSave(get);
   },
 
   setNodeConfigOpen: (open: boolean) => set({ nodeConfigOpen: open }),

@@ -292,8 +292,8 @@ func (a *App) registerWorkflowRoutes(r *gin.RouterGroup, h *workflow.Handler) {
 	r.GET("/workflow/palette", h.GetPalette)
 	wf := r.Group("/workflow/workflows")
 	{
-		wf.GET("/", h.ListWorkflows)
-		wf.POST("/", h.CreateWorkflow)
+		wf.GET("", h.ListWorkflows)
+		wf.POST("", h.CreateWorkflow)
 		wf.GET("/:id", h.GetWorkflow)
 		wf.PATCH("/:id", h.UpdateWorkflow)
 		wf.DELETE("/:id", h.DeleteWorkflow)

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { cn } from "@workbench/ui/utils";
 import { Button } from "@workbench/ui/button";
 import { Input } from "@workbench/ui/input";
@@ -20,12 +20,17 @@ export function WorkflowList() {
   const {
     workflows,
     selectedWorkflowId,
+    loadWorkflows,
     createWorkflow,
     selectWorkflow,
     deleteWorkflow,
     runWorkflow,
   } = useWorkflowStore();
   const t = useI18n().workflow.workflowList;
+
+  useEffect(() => {
+    loadWorkflows();
+  }, [loadWorkflows]);
 
   const [newName, setNewName] = useState("");
   const [showNew, setShowNew] = useState(false);
