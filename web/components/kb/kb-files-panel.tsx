@@ -1,13 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { cn } from "@workbench/ui/utils";
 import { Button } from "@workbench/ui/button";
 import { useKnowledgeStore } from "@/stores/knowledge-store";
 import { WorkspacePicker } from "@/components/kb/workspace-picker";
-import { FileTreeView } from "@/components/kb/file-tree-view";
+import { FileTreeView, type FileTreeViewHandle } from "@/components/kb/file-tree-view";
 import { SearchBar } from "@/components/kb/search-bar";
-import { IconSearch, IconRefresh } from "@tabler/icons-react";
+import { IconSearch, IconRefresh, IconPlus } from "@tabler/icons-react";
 
 /**
  * Knowledge files panel — workspace picker + file tree + search overlay.
@@ -18,6 +18,11 @@ import { IconSearch, IconRefresh } from "@tabler/icons-react";
 export function KbFilesPanel() {
   const { loadTreeRoot, treeLoading } = useKnowledgeStore();
   const [showSearch, setShowSearch] = useState(false);
+  const treeRef = useRef<FileTreeViewHandle>(null);
+
+  const handleCreateFile = useCallback(() => {
+    treeRef.current?.startCreate("");
+  }, []);
 
   return (
     <div className="flex flex-col h-full min-h-0 relative">
@@ -27,6 +32,15 @@ export function KbFilesPanel() {
           Files
         </span>
         <div className="flex items-center gap-0.5">
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-5 w-5"
+            onClick={handleCreateFile}
+            title="New file"
+          >
+            <IconPlus className="h-3 w-3" />
+          </Button>
           <Button
             variant="ghost"
             size="icon"
@@ -49,7 +63,7 @@ export function KbFilesPanel() {
       </div>
       {showSearch && <SearchBar onClose={() => setShowSearch(false)} />}
       <div className="flex-1 min-h-0 overflow-hidden">
-        <FileTreeView />
+        <FileTreeView ref={treeRef} />
       </div>
     </div>
   );

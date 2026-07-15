@@ -182,6 +182,7 @@ func (a *App) registerWorkspaceRoutes(r *gin.RouterGroup, h *kb.WorkspaceHandler
 	r.PUT("/workspace/file", h.SaveFile)
 	r.DELETE("/workspace/file", h.DeleteFile)
 	r.POST("/workspace/file", h.CreateFile)
+	r.POST("/workspace/rename", h.RenameFile)
 	r.GET("/workspace/search", h.Search)
 }
 

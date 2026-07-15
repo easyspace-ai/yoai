@@ -265,3 +265,43 @@ func (h *WorkspaceHandler) Search(c *gin.Context) {
 	}
 	c.JSON(200, results)
 }
+
+// RenameFile renames/moves a file or directory.
+func (h *WorkspaceHandler) RenameFile(c *gin.Context) {
+	if h.workspacePath == "" {
+		c.JSON(400, gin.H{"error": "no workspace open"})
+		return
+	}
+
+	var input struct {
+		OldPath string `json:"oldPath"`
+		NewPath string `json:"newPath"`
+	}
+	if err := c.ShouldBindJSON(&input); err != nil {
+		c.JSON(400, gin.H{"error": "invalid request body"})
+		return
+	}
+
+	oldFull := filepath.Join(h.workspacePath, input.OldPath)
+	newFull := filepath.Join(h.workspacePath, input.NewPath)
+
+	// Security: prevent path traversal
+	wc := filepath.Clean(h.workspacePath)
+	if !strings.HasPrefix(filepath.Clean(oldFull), wc) || !strings.HasPrefix(filepath.Clean(newFull), wc) {
+		c.JSON(400, gin.H{"error": "invalid path"})
+		return
+	}
+
+	// Create parent directory for new path
+	if err := os.MkdirAll(filepath.Dir(newFull), 0755); err != nil {
+		c.JSON(500, gin.H{"error": err.Error()})
+		return
+	}
+
+	if err := os.Rename(oldFull, newFull); err != nil {
+		c.JSON(500, gin.H{"error": err.Error()})
+		return
+	}
+
+	c.JSON(200, gin.H{"status": "ok"})
+}

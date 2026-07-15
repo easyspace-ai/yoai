@@ -59,6 +59,12 @@ export const workspaceApi = {
       { method: "POST" },
     ),
 
+  renameFile: (oldPath: string, newPath: string) =>
+    request<{ status: string }>("/workspace/rename", {
+      method: "POST",
+      body: JSON.stringify({ oldPath, newPath }),
+    }),
+
   search: (q: string) =>
     request<string[]>(`/workspace/search?q=${encodeURIComponent(q)}`),
 };
