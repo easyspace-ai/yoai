@@ -1,0 +1,44 @@
+repos:
+  # Commit message validation (Conventional Commits via commitlint)
+  - repo: local
+    hooks:
+      - id: commitlint
+        name: Validate commit message (Conventional Commits)
+        entry: bash -c 'cd workbench/web && pnpm exec commitlint --edit "$1"' --
+        language: system
+        stages: [commit-msg]
+        always_run: true
+
+  # Backend (Go) hooks
+  - repo: local
+    hooks:
+      - id: gofmt
+        name: gofmt (backend)
+        entry: bash -c 'cd workbench/backend && gofmt -w "$@"' --
+        language: system
+        files: ^workbench/backend/.*\.go$
+        pass_filenames: true
+
+      - id: go-lint
+        name: Go lint (changed files only)
+        entry: bash -c 'cd workbench/backend && golangci-lint run --new-from-rev=HEAD'
+        language: system
+        files: ^workbench/backend/.*\.go$
+        pass_filenames: false
+
+  # Web app (TypeScript/React) hooks
+  - repo: local
+    hooks:
+      - id: prettier-format
+        name: Prettier format (web/packages)
+        entry: bash -c 'cd workbench/web || exit 1; pnpm exec prettier --write --ignore-unknown "$@"' --
+        language: system
+        files: ^workbench/(web|packages)/.*\.(ts|tsx|js|jsx|json|md|css)$
+        pass_filenames: true
+
+      - id: web-lint
+        name: Web lint (changed files only)
+        entry: bash -c 'cd workbench/web || exit 1; pnpm exec eslint --max-warnings 0 "$@"' --
+        language: system
+        files: ^workbench/web/.*\.(ts|tsx|js|jsx)$
+        pass_filenames: true

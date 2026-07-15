@@ -1,0 +1,12 @@
+{
+  "databases": {
+    "app": {
+      "type": "sqlite",
+      "path": "./app.db",
+      "metadata": {
+        "name": "App Database",
+        "description": "Built-in transactional SQLite store"
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+[tools]
+node = "24"
+pnpm = "9.15.9"
+go = "1.26.0"
+ripgrep = "15.1.0"
+golangci-lint = "2.9.0"
+git-cliff = "2.13.1"
+bun = "1.2"
+
+[env]
+NODE_OPTIONS = "--dns-result-order=ipv4first"

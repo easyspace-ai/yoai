@@ -1,0 +1,58 @@
+{
+  "title": "电商数据看板",
+  "refresh": "30s",
+  "panels": [
+    {
+      "id": "kpi-gmv",
+      "title": "GMV 成交总额",
+      "query": "SELECT SUM(amount) AS gmv FROM sales_metrics",
+      "binding": {
+        "kind": "catalog",
+        "catalog": "app",
+        "query": "SELECT SUM(amount) AS gmv FROM sales_metrics"
+      },
+      "refresh": { "interval": "30s", "onMount": true },
+      "viz": { "type": "stat", "y": "gmv" },
+      "grid": { "x": 0, "y": 0, "w": 3, "h": 2 }
+    },
+    {
+      "id": "kpi-orders",
+      "title": "今日订单",
+      "query": "SELECT COUNT(*) AS orders FROM orders",
+      "binding": {
+        "kind": "catalog",
+        "catalog": "app",
+        "query": "SELECT COUNT(*) AS orders FROM orders"
+      },
+      "refresh": { "interval": "30s", "onMount": true },
+      "viz": { "type": "stat", "y": "orders" },
+      "grid": { "x": 3, "y": 0, "w": 3, "h": 2 }
+    },
+    {
+      "id": "bar-daily",
+      "title": "近7日销售额",
+      "query": "SELECT day_label, revenue FROM daily_stats ORDER BY id",
+      "binding": {
+        "kind": "catalog",
+        "catalog": "app",
+        "query": "SELECT day_label, revenue FROM daily_stats ORDER BY id"
+      },
+      "refresh": { "interval": "1m", "onMount": true },
+      "viz": { "type": "bar", "x": "day_label", "y": "revenue" },
+      "grid": { "x": 0, "y": 2, "w": 6, "h": 4 }
+    },
+    {
+      "id": "table-orders",
+      "title": "最新订单",
+      "query": "SELECT order_id, product, amount, status FROM orders ORDER BY order_id",
+      "binding": {
+        "kind": "catalog",
+        "catalog": "app",
+        "query": "SELECT order_id, product, amount, status FROM orders ORDER BY order_id"
+      },
+      "refresh": { "interval": "30s", "onMount": true },
+      "viz": { "type": "table" },
+      "grid": { "x": 6, "y": 2, "w": 6, "h": 4 }
+    }
+  ]
+}
