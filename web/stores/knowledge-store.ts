@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { workspaceApi, type WsFileTreeNode } from "@/lib/api";
+import { renameNodeInTree } from "@/lib/kb/file-tree-utils";
 
 export interface FileTreeNode {
   name: string;
@@ -40,6 +41,7 @@ interface KnowledgeState {
   setFileContent: (content: string) => void;
   saveFile: () => Promise<void>;
   createFile: (dirPath: string, name: string) => Promise<void>;
+  renameFile: (oldPath: string, newPath: string) => Promise<void>;
   deleteFile: (path: string) => Promise<void>;
 }
 
@@ -214,6 +216,25 @@ export const useKnowledgeStore = create<KnowledgeState>((set, get) => ({
       get().loadTreeChildren(dirPath || "");
       // Also update root if dirPath is empty
       if (!dirPath) get().loadTreeRoot();
+    } catch {
+      // ignore
+    }
+  },
+
+  renameFile: async (oldPath: string, newPath: string) => {
+    try {
+      await workspaceApi.renameFile(oldPath, newPath);
+      set((s) => ({
+        rootTree: renameNodeInTree(
+          { name: "", path: "", isDir: true, children: s.rootTree, loaded: true },
+          oldPath,
+          newPath,
+        ).children || [],
+      }));
+      // Update selected file path if it was the renamed file
+      if (get().selectedFilePath === oldPath) {
+        set({ selectedFilePath: newPath });
+      }
     } catch {
       // ignore
     }
